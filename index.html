@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Uni-IE: Unified Multimodal Information Extraction, a research series on unified structured semantic parsing across entities, relations, events, and multimodal inputs."
+    />
+    <title>Uni-IE | Unified Multimodal Information Extraction</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="page-haze" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="header-shell">
+        <a class="brand" href="#top" aria-label="Uni-IE home">
+          <span class="brand-mark">U</span>
+          <span class="brand-copy">
+            <strong>Uni-IE</strong>
+            <span>Unified Multimodal Information Extraction</span>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#hero">Overview</a>
+          <a href="#research">Research</a>
+          <a href="#workshop">Workshop</a>
+          <a href="#survey">Survey</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section id="hero" class="hero reveal">
+        <div class="hero-grid">
+          <div class="hero-head">
+            <!-- <p class="eyebrow">Research Series</p> -->
+            <h1>Unified Multimodal Information Extraction</h1>
+          </div>
+
+          <div class="hero-summary">
+            <div class="hero-copy">
+              <p class="hero-lead">
+                Unified Multimodal Information Extraction (Uni-IE) studies information extraction as a unified structured semantic
+                parsing problem across entities, relations, and events, while extending the
+                input space from text to images, video, speech, and broader multimodal
+                compositions. Rather than treating each extraction task and each modality in
+                isolation, this thread asks how one coherent modeling view can connect them.
+                This unified approach significantly enhances the model's ability to generalize across new domains, providing a robust framework for real-world intelligence that demands high-precision knowledge synthesis.
+              </p>
+            <div class="hero-tags" aria-label="Uni-IE scope">
+              <span>Entity</span>
+              <span>Relation</span>
+              <span>Event</span>
+              <span>Knowledge Graph</span>
+              <span>Multimodal</span>
+              <span>Text</span>
+              <span>Image</span>
+              <span>Video</span>
+              <span>Speech</span>
+              <span>Grounding</span>
+            </div>
+            </div>
+
+            <figure class="hero-visual frame-card">
+              <img
+                src="uni-ie-idea.png"
+                alt="A unified multimodal information extraction concept figure connecting diverse modalities to entities, relations, and events."
+              />
+              <!-- <figcaption>
+                Uni-IE links multimodal evidence to unified structured outputs over entities,
+                relations, and events.
+              </figcaption> -->
+            </figure>
+          </div>
+
+          <div class="hero-points" aria-label="Uni-IE motivation">
+            <article class="point-card">
+              <span class="point-index">01</span>
+              <h2>Highly structured semantics</h2>
+              <p>
+                IE covers entity extraction, relation extraction, and event extraction, all
+                requiring explicit semantic structures instead of shallow recognition.
+              </p>
+            </article>
+            <article class="point-card">
+              <span class="point-index">02</span>
+              <h2>Beyond text-only settings</h2>
+              <p>
+                Real-world IE evidence may come from language, images, video, speech,
+                documents, or their combinations, with fine-grained grounding demands.
+              </p>
+            </article>
+            <article class="point-card">
+              <span class="point-index">03</span>
+              <h2>Why a unified view</h2>
+              <p>
+                A unified formulation can align tasks, modalities, and decoding paradigms,
+                making IE systems more reusable, scalable, and structurally consistent.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="research" class="section reveal">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Research Papers</p>
+            <!-- <h2>Flagship works across the Uni-IE thread</h2> -->
+          </div>
+          <!-- <p class="section-intro">
+            These papers progressively expand the thread from universal textual IE to
+            grounded multimodal extraction, speech-native event extraction, and an
+            interactive universal structured NLP platform. The title area spans the full
+            section width, while the papers themselves are arranged as half-width cards in a
+            masonry-style layout.
+          </p> -->
+        </div>
+        <div id="research-grid" class="research-grid" aria-live="polite"></div>
+      </section>
+
+      <section id="workshop" class="section reveal">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Workshop</p>
+            <!-- <h2>Community building around structure modeling and Uni-IE</h2> -->
+          </div>
+          <!-- <p class="section-intro">
+            XLLM extends the thread into a broader research venue, connecting structure
+            modeling, large language models, and tasks such as information extraction under
+            a dedicated community event.
+          </p> -->
+        </div>
+        <div id="workshop-grid" class="single-column-stack" aria-live="polite"></div>
+      </section>
+
+      <section id="survey" class="section reveal">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Survey Papers</p>
+            <!-- <h2>Higher-level syntheses of the structured IE landscape</h2> -->
+          </div>
+          <!-- <p class="section-intro">
+            These survey works step back from individual systems and organize the broader
+            field, clarifying taxonomies, methodology trajectories, evaluation settings, and
+            open challenges in the LLM era.
+          </p> -->
+        </div>
+        <div id="survey-grid" class="single-column-stack" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p class="footer-copy">© 2026 Uni-IE — All rights reserved.</p>
+        <p class="footer-contact">
+          Contact: <a href="mailto:haofei7419@gmail.com">Hao Fei (haofei7419@gmail.com)</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
