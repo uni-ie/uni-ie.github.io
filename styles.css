@@ -167,6 +167,11 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 .block__head .kicker { order: 2; margin: 0; }
 .block__head h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 700; letter-spacing: -0.02em; }
 .list { display: grid; gap: 20px; }
+.group + .group { margin-top: 44px; }
+.group__head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; margin: 0 0 18px; font-size: 1.18rem; font-weight: 600; letter-spacing: -0.01em; }
+.group__head::after { content: ""; flex: 1 1 60px; align-self: center; height: 1px; background: repeating-linear-gradient(to right, var(--rule) 0 6px, transparent 6px 10px); }
+.group__head small { font-family: var(--mono); font-size: 0.76rem; font-weight: 400; color: var(--slate-2); }
+.group__tag { align-self: center; font-family: var(--mono); font-size: 0.76rem; font-weight: 600; color: var(--am-ink); background: var(--am-soft); border: 1px solid rgba(245, 165, 36, 0.45); border-radius: 4px; padding: 0 8px; }
 .rec {
   display: grid;
   grid-template-columns: 56px minmax(0, 0.95fr) minmax(0, 1.05fr);
@@ -176,6 +181,8 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
   overflow: hidden;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
+.rec--wide { grid-template-columns: 56px minmax(0, 1.3fr) minmax(0, 0.9fr); }
+.rec--wide .rec__media { padding: 18px; }
 .rec:hover { border-color: rgba(15, 157, 118, 0.45); box-shadow: 0 14px 34px -22px rgba(15, 23, 42, 0.35); }
 .rec__gutter { background: var(--paper); border-right: 1px solid var(--rule); display: flex; justify-content: center; padding-top: 24px; position: relative; }
 .rec__gutter span { font-family: var(--mono); font-size: 0.82rem; color: var(--slate-2); }
@@ -205,6 +212,9 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 /* small visuals */
 .viz { width: 100%; max-width: 420px; height: auto; }
 .viz__edges path, .viz__arcs path { fill: none; stroke: var(--em); stroke-width: 1.8; }
+.viz__link path { fill: none; stroke: var(--am); stroke-width: 1.6; stroke-dasharray: 4 4; }
+.viz__kg circle { fill: var(--em-soft); stroke: var(--em); stroke-width: 1.6; }
+.viz__kg circle.is-a { fill: var(--am-soft); stroke: var(--am); }
 .viz__brk path { fill: none; stroke: var(--slate-3); stroke-width: 1.5; }
 .viz__node rect { fill: #fff; stroke: var(--em); stroke-width: 1.6; }
 .viz__node--a rect { stroke: var(--am); fill: var(--am-soft); }

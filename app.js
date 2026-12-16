@@ -1,15 +1,25 @@
-const works = [
+const multimodal = [
   {
-    code: "LasUIE",
-    venue: "NeurIPS 2022",
+    code: "VAT-GI",
+    venue: "AIJ 2025",
+    type: "journal",
+    title: "Grammar Induction from Visual, Speech and Text",
+    tldr: "Unsupervised constituency grammar induction from parallel images, speech and text, including a textless setting; the VaTiora inside-outside recursive autoencoder combines modality-specific and complementary features to parse.",
+    image: "asset/works/VAT-GI.webp",
+    alt: "A constituency tree over the caption 'a woman scanning a tour map with her smartphone', with image regions and speech segments attached to its constituents.",
+    links: [{ label: "Paper", url: "https://arxiv.org/abs/2410.03739" }],
+  },
+  {
+    code: "SpeechEE",
+    venue: "ACM MM 2024",
     type: "paper",
-    title: "LasUIE: Unifying Information Extraction with Latent Adaptive Structure-aware Generative Language Model",
-    tldr: "Universal IE as one structure-aware generative formulation: latent syntactic structures are induced, then adapted to the end task, across 12 benchmarks over 7 IE tasks.",
-    image: "asset/LasUIE.webp",
-    alt: "IE task prototypes: span, pair and hyper-pair extraction, with NER, relation and event extraction examples.",
+    title: "SpeechEE: A Novel Benchmark for Speech Event Extraction",
+    tldr: "Event extraction directly from speech, with a large benchmark over diverse speakers, domains and ambiences and an end-to-end encoder-decoder baseline.",
+    image: "asset/SpeechEE.webp",
+    alt: "Speech event extraction applications and the task formulation from a speech waveform to an event record.",
     links: [
-      { label: "Project", url: "https://haofei.vip/LasUIE-page/" },
-      { label: "Paper", url: "https://arxiv.org/abs/2304.06248" },
+      { label: "Project", url: "https://speechee.github.io/" },
+      { label: "Paper", url: "https://arxiv.org/abs/2408.09462" },
     ],
   },
   {
@@ -26,19 +36,9 @@ const works = [
       { label: "Paper", url: "https://arxiv.org/abs/2406.03701" },
     ],
   },
-  {
-    code: "SpeechEE",
-    venue: "ACM MM 2024",
-    type: "paper",
-    title: "SpeechEE: A Novel Benchmark for Speech Event Extraction",
-    tldr: "Event extraction directly from speech, with a large benchmark over diverse speakers, domains and ambiences and an end-to-end encoder-decoder baseline.",
-    image: "asset/SpeechEE.webp",
-    alt: "Speech event extraction applications and the task formulation from a speech waveform to an event record.",
-    links: [
-      { label: "Project", url: "https://speechee.github.io/" },
-      { label: "Paper", url: "https://arxiv.org/abs/2408.09462" },
-    ],
-  },
+];
+
+const foundations = [
   {
     code: "XNLP",
     venue: "ACL 2024 Demo",
@@ -52,9 +52,92 @@ const works = [
       { label: "Paper", url: "https://arxiv.org/abs/2308.01846" },
     ],
   },
+  {
+    code: "ERE",
+    venue: "Information Fusion 2023",
+    type: "journal",
+    title: "Knowledge-enhanced Event Relation Extraction via Event Ontology Prompt",
+    tldr: "Event ontology knowledge is turned into natural-language prompts and fused with the event context through dual-stack attention, together with an event direction induction mechanism, for event relation extraction.",
+    visual: "onto",
+    links: [{ label: "Paper", url: "https://www.sciencedirect.com/science/article/abs/pii/S156625352300235X" }],
+  },
+  {
+    code: "XRE",
+    venue: "ACL 2023",
+    type: "paper",
+    title: "Constructing Code-mixed Universal Dependency Forest for Unbiased Cross-lingual Relation Extraction",
+    tldr: "Unbiased cross-lingual relation extraction: the source sentence and its translation are parsed into UD trees and merged into one code-mixed UD forest, closing the gap between training and prediction on ACE05.",
+    image: "asset/works/XLSIE.webp",
+    wide: true,
+    alt: "English and Chinese UD trees for the same sentence merged into a code-mixed EN-ZH UD forest, with merging and copying actions.",
+    links: [
+      { label: "Paper", url: "https://arxiv.org/abs/2305.12258" },
+      { label: "Code", url: "https://github.com/scofield7419/XLSIE/" },
+    ],
+  },
+  {
+    code: "LasUIE",
+    venue: "NeurIPS 2022",
+    type: "paper",
+    title: "LasUIE: Unifying Information Extraction with Latent Adaptive Structure-aware Generative Language Model",
+    tldr: "Universal IE as one structure-aware generative formulation: latent syntactic structures are induced, then adapted to the end task, across 12 benchmarks over 7 IE tasks.",
+    image: "asset/LasUIE.webp",
+    alt: "IE task prototypes: span, pair and hyper-pair extraction, with NER, relation and event extraction examples.",
+    links: [
+      { label: "Project", url: "https://haofei.vip/LasUIE-page/" },
+      { label: "Paper", url: "https://arxiv.org/abs/2304.06248" },
+    ],
+  },
+  {
+    code: "D²G",
+    venue: "IJCAI 2022",
+    type: "paper",
+    title: "Global Inference with Explicit Syntactic and Discourse Structures for Dialogue-Level Relation Extraction",
+    tldr: "Dialogue-level relation extraction over a mixed dependency graph that unifies syntactic and discourse structures, with an argument reasoning graph stacked on top for global relation inference.",
+    image: "asset/works/D2G.webp",
+    wide: true,
+    alt: "DiaRE framework: base encoding of speakers and utterances, a dialogue-level mixed dependency graph, an argument reasoning graph and a triaffine relation classifier.",
+    links: [
+      { label: "Paper", url: "https://www.ijcai.org/proceedings/2022/0570.pdf" },
+      { label: "Code", url: "https://github.com/scofield7419/DiaRE-D2G" },
+    ],
+  },
+  {
+    code: "POLar",
+    venue: "IJCAI 2022",
+    type: "paper",
+    title: "Conversational Semantic Role Labeling with Predicate-Oriented Latent Graph",
+    tldr: "Conversational SRL with a predicate-oriented latent graph, induced by a predicate-centred Gaussian mechanism and dynamically pruned, plus the dialogue-level CoDiaBERT encoder; over 4% F1 gain on cross-utterance arguments.",
+    image: "asset/works/CSRL.webp",
+    alt: "CSRL framework: CoDiaBERT dialogue encoder, POLar induction and pruning, a GCN encoder and a gated BIO decoder.",
+    links: [{ label: "Paper", url: "https://arxiv.org/abs/2210.03037" }],
+  },
+  {
+    code: "W²NER",
+    venue: "AAAI 2022",
+    type: "paper",
+    title: "Unified Named Entity Recognition as Word-Word Relation Classification",
+    tldr: "Flat, nested and discontinuous NER unified as word-word relation classification on a 2D word-pair grid with Next-Neighboring-Word and Tail-Head-Word relations, reaching state-of-the-art results on 14 benchmarks.",
+    image: "asset/works/W2NER.webp",
+    wide: true,
+    alt: "W2NER architecture: BERT and BiLSTM encoder, a word-pair grid refined by multi-granularity dilated convolutions, and a biaffine plus MLP co-predictor.",
+    links: [
+      { label: "Paper", url: "https://arxiv.org/abs/2112.10070" },
+      { label: "Code", url: "https://github.com/ljynlp/W2NER" },
+    ],
+  },
 ];
 
 const workshop = [
+  {
+    code: "MKLM",
+    venue: "IJCAI 2025 Workshop",
+    type: "workshop",
+    title: "MKLM: The 1st Workshop on Multimodal Knowledge and Language Modeling",
+    tldr: "Brings external knowledge into multimodal LLMs for better reasoning, grounding and decision-making, from multimodal knowledge graphs to factuality, hallucination and trustworthiness. Montreal, 16 August 2025.",
+    visual: "mklm",
+    links: [{ label: "Workshop site", url: "https://sites.google.com/view/ijcai-mklm/home" }],
+  },
   {
     code: "XLLM",
     venue: "ACL 2025 Workshop",
@@ -94,6 +177,37 @@ const surveys = [
 ];
 
 const visuals = {
+  onto: `
+    <svg viewBox="0 0 420 240" class="viz" aria-hidden="true">
+      <g class="viz__edges"><path d="M210 44 L118 78 M210 44 L302 78" /></g>
+      <g class="viz__link"><path d="M118 104 V132 M302 104 V132" /></g>
+      <g class="viz__node viz__node--a"><rect x="172" y="18" width="76" height="26" rx="6"/><text x="210" y="35">Event</text></g>
+      <g class="viz__node"><rect x="78" y="78" width="80" height="26" rx="6"/><text x="118" y="95">Conflict</text></g>
+      <g class="viz__node"><rect x="262" y="78" width="80" height="26" rx="6"/><text x="302" y="95">Life</text></g>
+      <g class="viz__tok viz__tok--big">
+        <rect x="30" y="134" width="52" height="22" rx="5"/><rect x="90" y="134" width="56" height="22" rx="5" class="is-a"/>
+        <rect x="154" y="134" width="48" height="22" rx="5"/><rect x="210" y="134" width="56" height="22" rx="5"/>
+        <rect x="274" y="134" width="56" height="22" rx="5" class="is-a"/><rect x="338" y="134" width="52" height="22" rx="5"/>
+      </g>
+      <g class="viz__arcs"><path d="M118 158 C118 204 302 204 302 158" /></g>
+      <g class="viz__lab"><rect x="174" y="179" width="72" height="20" rx="4"/><text x="210" y="193">BEFORE</text></g>
+      <text class="viz__cap" x="210" y="230">ontology → prompt → event relation</text>
+    </svg>`,
+  mklm: `
+    <svg viewBox="0 0 420 240" class="viz" aria-hidden="true">
+      <g class="viz__edges">
+        <path d="M108 66 C140 66 140 92 168 92 M108 132 C140 132 140 106 168 106 M210 120 V160" />
+        <path d="M312 52 L366 40 L392 86 L346 104 L306 98 Z M312 52 L346 104" />
+      </g>
+      <g class="viz__link"><path d="M298 99 H256" /></g>
+      <g class="viz__kg"><circle cx="312" cy="52" r="8"/><circle cx="366" cy="40" r="8"/><circle cx="392" cy="86" r="8"/><circle cx="346" cy="104" r="8"/><circle cx="306" cy="98" r="8" class="is-a"/></g>
+      <g class="viz__node"><rect x="24" y="52" width="84" height="28" rx="6"/><text x="66" y="71">image</text></g>
+      <g class="viz__node"><rect x="24" y="118" width="84" height="28" rx="6"/><text x="66" y="137">text</text></g>
+      <g class="viz__node viz__node--a"><rect x="168" y="78" width="84" height="42" rx="6"/><text x="210" y="104">MLLM</text></g>
+      <g class="viz__node"><rect x="150" y="160" width="120" height="28" rx="6"/><text x="210" y="179">reasoning</text></g>
+      <text class="viz__tag viz__tag--g" x="352" y="138">knowledge</text>
+      <text class="viz__cap" x="210" y="226">knowledge ⇄ multimodal LLM</text>
+    </svg>`,
   tree: `
     <svg viewBox="0 0 420 240" class="viz" aria-hidden="true">
       <g class="viz__edges">
@@ -153,7 +267,7 @@ function card(w) {
     .map((l, i) => `<a class="btn ${i === 0 ? "btn--fill" : ""}" href="${l.url}" target="_blank" rel="noreferrer">${l.label}</a>`)
     .join("");
   return `
-    <article class="rec">
+    <article class="rec${w.wide ? " rec--wide" : ""}">
       <div class="rec__gutter" aria-hidden="true"><span>${n}</span></div>
       <div class="rec__media ${w.tall ? "rec__media--tall" : ""} ${w.image ? "" : "rec__media--viz"}">${media}</div>
       <div class="rec__body">
@@ -170,7 +284,8 @@ function renderLists() {
     const el = document.getElementById(id);
     if (el) el.innerHTML = arr.map(card).join("");
   };
-  fill("works-list", works);
+  fill("multimodal-list", multimodal);
+  fill("foundations-list", foundations);
   fill("workshop-list", workshop);
   fill("survey-list", surveys);
 }
