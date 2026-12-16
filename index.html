@@ -5,167 +5,180 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Uni-IE: Unified Multimodal Information Extraction, a research series on unified structured semantic parsing across entities, relations, events, and multimodal inputs."
+      content="Uni-IE: Unified Multimodal Information Extraction, a research series on unified structured semantic parsing of entities, relations and events across text, image, video and speech."
     />
     <title>Uni-IE | Unified Multimodal Information Extraction</title>
+    <link rel="icon" type="image/png" href="asset/logo.png" />
+    <link rel="apple-touch-icon" href="asset/logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
     <script defer src="app.js"></script>
   </head>
   <body>
-    <div class="page-haze" aria-hidden="true"></div>
-
-    <header class="site-header">
-      <div class="header-shell">
-        <a class="brand" href="#top" aria-label="Uni-IE home">
-          <span class="brand-mark">U</span>
-          <span class="brand-copy">
-            <strong>Uni-IE</strong>
-            <span>Unified Multimodal Information Extraction</span>
-          </span>
+    <header class="bar">
+      <div class="bar__inner">
+        <a class="brand" href="#top" aria-label="Uni-IE, back to top">
+          <img class="brand__logo" src="asset/logo.png" alt="" width="36" height="36" />
+          <span class="brand__text"><b>Uni-IE</b><small>unified multimodal IE</small></span>
         </a>
-
-        <nav class="site-nav" aria-label="Primary">
-          <a href="#hero">Overview</a>
-          <a href="#research">Research</a>
-          <a href="#workshop">Workshop</a>
-          <a href="#survey">Survey</a>
+        <nav class="nav" aria-label="Sections">
+          <a href="#why"><i>01</i>Why</a>
+          <a href="#works"><i>02</i>Works</a>
+          <a href="#workshop"><i>03</i>Workshop</a>
+          <a href="#surveys"><i>04</i>Surveys</a>
         </nav>
       </div>
     </header>
 
     <main id="top">
-      <section id="hero" class="hero reveal">
-        <div class="hero-grid">
-          <div class="hero-head">
-            <!-- <p class="eyebrow">Research Series</p> -->
-            <h1>Unified Multimodal Information Extraction</h1>
-          </div>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap">
+          <p class="kicker"><span class="kicker__tag">series</span> structured semantic parsing · entities · relations · events</p>
+          <h1 id="hero-title">Unified <mark class="hl hl--g">Multimodal</mark> Information <mark class="hl hl--a">Extraction</mark></h1>
+          <p class="lead">
+            One structured view of information extraction: a single model parses entities, relations and events from
+            text, images, video or speech, and grounds every result back to its evidence.
+          </p>
 
-          <div class="hero-summary">
-            <div class="hero-copy">
-              <p class="hero-lead">
-                Unified Multimodal Information Extraction (Uni-IE) studies information extraction as a unified structured semantic
-                parsing problem across entities, relations, and events, while extending the
-                input space from text to images, video, speech, and broader multimodal
-                compositions. Rather than treating each extraction task and each modality in
-                isolation, this thread asks how one coherent modeling view can connect them.
-                This unified approach significantly enhances the model's ability to generalize across new domains, providing a robust framework for real-world intelligence that demands high-precision knowledge synthesis.
-              </p>
-            <div class="hero-tags" aria-label="Uni-IE scope">
-              <span>Entity</span>
-              <span>Relation</span>
-              <span>Event</span>
-              <span>Knowledge Graph</span>
-              <span>Multimodal</span>
-              <span>Text</span>
-              <span>Image</span>
-              <span>Video</span>
-              <span>Speech</span>
-              <span>Grounding</span>
+          <div class="console" id="console" aria-label="Animated example: a sentence, an image region and a speech waveform annotated with entity spans, relation arcs and an event trigger, merged into one structured record.">
+            <div class="lanes">
+              <div class="lane lane--text">
+                <span class="lane__tag">text</span>
+                <div class="sent-wrap">
+                  <svg class="arcs" id="arcs" aria-hidden="true"></svg>
+                  <p class="sent" id="sent">
+                    The <span class="tok tok--ent" data-l="ORG" data-k="agent" style="--d: 0.3s">orchestra</span>
+                    <span class="tok tok--trg" data-l="TRIGGER" data-k="trg" style="--d: 0.9s">performed</span>
+                    a concert in
+                    <span class="tok tok--ent" data-l="LOC" data-k="place" style="--d: 1.5s">Vienna</span>
+                    on
+                    <span class="tok tok--ent" data-l="TIME" data-k="time" style="--d: 2.1s">Friday</span>.
+                  </p>
+                </div>
+              </div>
+
+              <div class="lane-row">
+                <div class="lane lane--image">
+                  <span class="lane__tag">image</span>
+                  <svg viewBox="0 0 320 190" class="scene" aria-hidden="true">
+                    <rect width="320" height="190" rx="10" class="sc-bg" />
+                    <path d="M0 150 H320 V190 H0Z" class="sc-stage" />
+                    <path d="M150 0 L95 150 H230 Z" class="sc-light" />
+                    <circle cx="150" cy="62" r="15" class="sc-skin" />
+                    <path d="M128 150 C128 104 134 84 150 82 C168 84 174 104 174 150Z" class="sc-body" />
+                    <path d="M176 92 C196 88 204 104 196 116 C206 126 196 144 180 138 C170 134 168 118 174 112 C166 104 166 94 176 92Z" class="sc-violin" />
+                    <path d="M158 96 L214 74" class="sc-bow" />
+                    <rect x="236" y="96" width="54" height="54" rx="4" class="sc-stand" />
+                    <rect x="30" y="112" width="40" height="38" rx="4" class="sc-stand" />
+                    <g class="box box--g" style="--d: 2.7s">
+                      <rect x="120" y="40" width="62" height="114" rx="4" pathLength="100" />
+                      <text x="122" y="34">PER</text>
+                    </g>
+                    <g class="box box--a" style="--d: 3.2s">
+                      <rect x="164" y="84" width="46" height="62" rx="4" pathLength="100" />
+                      <text x="212" y="80">INSTR</text>
+                    </g>
+                  </svg>
+                </div>
+                <div class="lane lane--speech">
+                  <span class="lane__tag">speech</span>
+                  <svg viewBox="0 0 360 190" class="wave" id="wave" aria-hidden="true">
+                    <rect class="seg seg--a" x="96" y="30" width="62" height="130" rx="6" style="--d: 3.8s" />
+                    <rect class="seg seg--g" x="232" y="30" width="54" height="130" rx="6" style="--d: 4.3s" />
+                    <g id="bars"></g>
+                    <text class="seg-l seg-l--a" x="98" y="22" style="--d: 3.8s">TRIGGER</text>
+                    <text class="seg-l seg-l--g" x="234" y="22" style="--d: 4.3s">LOC</text>
+                    <line class="playhead" x1="0" x2="0" y1="30" y2="160" />
+                  </svg>
+                </div>
+              </div>
             </div>
-            </div>
 
-            <figure class="hero-visual frame-card">
-              <img
-                src="uni-ie-idea.png"
-                alt="A unified multimodal information extraction concept figure connecting diverse modalities to entities, relations, and events."
-              />
-              <!-- <figcaption>
-                Uni-IE links multimodal evidence to unified structured outputs over entities,
-                relations, and events.
-              </figcaption> -->
-            </figure>
-          </div>
-
-          <div class="hero-points" aria-label="Uni-IE motivation">
-            <article class="point-card">
-              <span class="point-index">01</span>
-              <h2>Highly structured semantics</h2>
-              <p>
-                IE covers entity extraction, relation extraction, and event extraction, all
-                requiring explicit semantic structures instead of shallow recognition.
-              </p>
-            </article>
-            <article class="point-card">
-              <span class="point-index">02</span>
-              <h2>Beyond text-only settings</h2>
-              <p>
-                Real-world IE evidence may come from language, images, video, speech,
-                documents, or their combinations, with fine-grained grounding demands.
-              </p>
-            </article>
-            <article class="point-card">
-              <span class="point-index">03</span>
-              <h2>Why a unified view</h2>
-              <p>
-                A unified formulation can align tasks, modalities, and decoding paradigms,
-                making IE systems more reusable, scalable, and structurally consistent.
-              </p>
-            </article>
+            <aside class="record" aria-label="Structured output">
+              <div class="record__head"><span>output.record</span><span class="record__dot"></span></div>
+              <dl>
+                <div class="row" style="--d: 4.9s"><dt>event</dt><dd><b class="pill pill--a">Perform</b></dd></div>
+                <div class="row" style="--d: 5.3s"><dt>trigger</dt><dd>performed <em>text · speech</em></dd></div>
+                <div class="row" style="--d: 5.7s"><dt>agent</dt><dd><b class="pill pill--g">ORG</b> orchestra <em>text · image</em></dd></div>
+                <div class="row" style="--d: 6.1s"><dt>place</dt><dd><b class="pill pill--g">LOC</b> Vienna <em>text · speech</em></dd></div>
+                <div class="row" style="--d: 6.5s"><dt>time</dt><dd><b class="pill pill--g">TIME</b> Friday <em>text</em></dd></div>
+                <div class="row" style="--d: 6.9s"><dt>relation</dt><dd>PER <span class="rel">plays</span> INSTR <em>image</em></dd></div>
+              </dl>
+              <div class="record__foot"><span>grounded in</span><b>text</b><b>image</b><b>speech</b></div>
+            </aside>
           </div>
         </div>
       </section>
 
-      <section id="research" class="section reveal">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Research Papers</p>
-            <!-- <h2>Flagship works across the Uni-IE thread</h2> -->
+      <section id="why" class="why" aria-labelledby="why-title">
+        <div class="wrap why__grid">
+          <figure class="why__fig">
+            <img
+              src="asset/concept.webp"
+              alt="Text, image, speech and video streams flowing through one model into a structured knowledge table and graph."
+              width="1536"
+              height="1024"
+              loading="lazy"
+            />
+          </figure>
+          <div class="why__copy">
+            <p class="kicker"><span class="kicker__tag">01</span> why it matters</p>
+            <h2 id="why-title">Many tasks, many modalities, one structure</h2>
+            <p class="justify">
+              Entity, relation and event extraction all demand explicit semantic structure, and real-world evidence
+              rarely arrives as clean text. Treating every task and modality separately fragments both models and
+              data. A unified formulation aligns tasks, modalities and decoding, so one extractor becomes reusable,
+              scalable and structurally consistent.
+            </p>
+            <ul class="axes">
+              <li><span>tasks</span><b>entity</b><b>relation</b><b>event</b></li>
+              <li><span>inputs</span><b>text</b><b>image</b><b>video</b><b>speech</b></li>
+              <li><span>output</span><b class="out">grounded structure</b></li>
+            </ul>
           </div>
-          <!-- <p class="section-intro">
-            These papers progressively expand the thread from universal textual IE to
-            grounded multimodal extraction, speech-native event extraction, and an
-            interactive universal structured NLP platform. The title area spans the full
-            section width, while the papers themselves are arranged as half-width cards in a
-            masonry-style layout.
-          </p> -->
         </div>
-        <div id="research-grid" class="research-grid" aria-live="polite"></div>
       </section>
 
-      <section id="workshop" class="section reveal">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Workshop</p>
-            <!-- <h2>Community building around structure modeling and Uni-IE</h2> -->
-          </div>
-          <!-- <p class="section-intro">
-            XLLM extends the thread into a broader research venue, connecting structure
-            modeling, large language models, and tasks such as information extraction under
-            a dedicated community event.
-          </p> -->
+      <section id="works" class="block" aria-labelledby="works-title">
+        <div class="wrap">
+          <header class="block__head">
+            <p class="kicker"><span class="kicker__tag">02</span> research</p>
+            <h2 id="works-title">Works</h2>
+          </header>
+          <div id="works-list" class="list"></div>
         </div>
-        <div id="workshop-grid" class="single-column-stack" aria-live="polite"></div>
       </section>
 
-      <section id="survey" class="section reveal">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Survey Papers</p>
-            <!-- <h2>Higher-level syntheses of the structured IE landscape</h2> -->
-          </div>
-          <!-- <p class="section-intro">
-            These survey works step back from individual systems and organize the broader
-            field, clarifying taxonomies, methodology trajectories, evaluation settings, and
-            open challenges in the LLM era.
-          </p> -->
+      <section id="workshop" class="block" aria-labelledby="workshop-title">
+        <div class="wrap">
+          <header class="block__head">
+            <p class="kicker"><span class="kicker__tag">03</span> community</p>
+            <h2 id="workshop-title">Workshop</h2>
+          </header>
+          <div id="workshop-list" class="list"></div>
         </div>
-        <div id="survey-grid" class="single-column-stack" aria-live="polite"></div>
+      </section>
+
+      <section id="surveys" class="block" aria-labelledby="surveys-title">
+        <div class="wrap">
+          <header class="block__head">
+            <p class="kicker"><span class="kicker__tag">04</span> overviews</p>
+            <h2 id="surveys-title">Surveys</h2>
+          </header>
+          <div id="survey-list" class="list"></div>
+        </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <p class="footer-copy">© 2026 Uni-IE — All rights reserved.</p>
-        <p class="footer-contact">
-          Contact: <a href="mailto:haofei7419@gmail.com">Hao Fei (haofei7419@gmail.com)</a>
-        </p>
+    <footer class="foot">
+      <div class="wrap foot__inner">
+        <p>&copy; 2026 Uni-IE: Unified Multimodal Information Extraction</p>
+        <p>Contact: <a href="https://haofei.vip/" target="_blank" rel="noreferrer">Hao Fei</a> (<a href="mailto:haofei7419@gmail.com">haofei7419@gmail.com</a>)</p>
       </div>
     </footer>
   </body>
